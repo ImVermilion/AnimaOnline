@@ -1,0 +1,28 @@
+[
+  {
+    "tipo": "noticia",
+    "fecha": "24/12/2026",
+    "titulo": "Se abren las mazmorras",
+    "texto": "Tres mazmorras esperan en las esquinas del mundo: la Gruta de los Colmillos, la Mina Abandonada y la Cripta Hundida.\nPulsa J para abrir el buscador de mazmorra y encontrar compañía.",
+    "imagen": "noticias/mazmorra.jpg"
+  },
+  {
+    "tipo": "noticia",
+    "fecha": "24/12/2026",
+    "titulo": "Un mundo más grande",
+    "texto": "Cuatro zonas nuevas: Bosque Escarchado, Altos del Cuervo, Pantano Sombrío y Yermo Ceniciento, con sus propias misiones.",
+    "imagen": "noticias/continente.jpg"
+  },
+  {
+    "tipo": "noticia",
+    "fecha": "24/12/2026",
+    "titulo": "¿Has visto un fallo?",
+    "texto": "Escribe /bug y lo que ha pasado en el chat. Se guarda dónde estabas y nos llega al momento."
+  },
+  {
+    "tipo": "parche",
+    "fecha": "24/12/2026",
+    "titulo": "Parche 0.2 — Conectados",
+    "texto": "• El juego es solo online: si se corta la conexión se pausa y reconecta solo.\n• 4 zonas nuevas y 3 mazmorras con jefe.\n• Buscador de mazmorra (J) para grupos de hasta 3.\n• Las cuevas se ven dentro de su zona en el mapa.\n• 8 misiones nuevas.\n• Comando /bug.\n• Launcher nuevo con noticias y actualizaciones."
+  }
+]
