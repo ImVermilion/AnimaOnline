@@ -58,6 +58,22 @@ async function sign(action, email, password) {
     session = { uid: d.localId, email, token: d.idToken, refresh: d.refreshToken, expires: Date.now() + (Number(d.expiresIn) - 120) * 1000 };
     keep();
 }
+// Las cuentas nuevas tienen que confirmar el correo (las anteriores al cambio, no)
+const CONFIRM_SINCE = Date.UTC(2026, 11, 26, 22, 0);
+async function confirmed() {
+    const t = await token();
+    if (!t) return false;
+    const user = ((await identity("lookup", { idToken: t })).users || [])[0];
+    if (!user) return false;
+    if (!user.emailVerified) return Number(user.createdAt) < CONFIRM_SINCE;
+    if (session.verified !== true) {
+        session.verified = true;
+        session.expires = 0;
+        keep();
+    }
+    return true;
+}
+const sendConfirmation = async () => identity("sendOobCode", { requestType: "VERIFY_EMAIL", idToken: await token() });
 async function token() {
     if (!session) return null;
     if (Date.now() < session.expires) return session.token;
@@ -136,6 +152,13 @@ function product(item) {
 }
 const PAYPAL = /^https:\/\/(www\.(sandbox\.)?paypal\.com|paypal\.me)\//;
 async function buy(item) {
+    try {
+        if (!await confirmed()) {
+            $("dialogo").hidden = true;
+            location.hash = "#cuenta";
+            return toast("Confirma tu correo antes de comprar: así podremos ayudarte si algo falla.");
+        }
+    } catch (e) { return toast("No se pudo comprobar tu cuenta. Inténtalo de nuevo."); }
     const me = String(C.paypalme || "").replace(/[^A-Za-z0-9]/g, "");
     if (me) {
         const note = `${session.uid} ${item.id}`;
@@ -157,6 +180,21 @@ async function buy(item) {
     } catch (e) { toast(e.message); }
 }
 
+// ---------- Descarga: el instalador de la última Release de GitHub ----------
+let found = null;
+async function downloadUrl() {
+    if (/^https:\/\//.test(C.descarga || "")) return C.descarga;
+    if (found !== null) return found;
+    try {
+        const res = await fetch(`https://api.github.com/repos/${C.repositorio || "ImVermilion/AnimaOnline"}/releases/latest`);
+        if (res.status === 404) return (found = "");
+        if (!res.ok) return "";
+        const file = ((await res.json()).assets || []).find(a => /\.exe$/i.test(a.name));
+        found = file && /^https:\/\/github\.com\//.test(file.browser_download_url) ? file.browser_download_url : "";
+    } catch (e) { return ""; }
+    return found;
+}
+
 // ---------- Páginas ----------
 const FEATURES = [
     ["⚔️", "Ocho razas, diez clases", "Del ingeniero Gouvlard al cazador Tocado por la Bruma. Cada uno empieza en su tierra, con su historia."],
@@ -169,12 +207,14 @@ const FEATURES = [
 const pages = {
     async inicio() {
         const list = (await loadNews()).filter(n => n.tipo === "noticia").slice(0, 3);
+        const download = await downloadUrl();
         return [
             h("section", { cls: "portada" },
                 h("h1", { cls: "titular" }, "Anima Online"), h("p", { cls: "lema" }, "El umbral de las almas"),
                 h("p", { cls: "intro" }, "Un mundo online de fantasía, islas y chatarra, donde tu apellido puede sobrevivirte."),
                 h("div", { cls: "fila" },
                     h("a", { cls: "btn principal", href: "#cuenta" }, session ? "Ver mis personajes" : "Crear cuenta"),
+                    download ? h("a", { cls: "btn", href: download, rel: "noopener" }, "Descargar") : null,
                     h("a", { cls: "btn", href: "#jugar" }, "Cómo jugar"), h("a", { cls: "btn", href: "#mundo" }, "Descubrir el mundo"))),
             title("Qué te espera"),
             h("div", { cls: "rejilla" }, FEATURES.map(([icon, name, text]) => h("div", { cls: "caja" }, h("h3", null, icon + " " + name), h("p", null, text)))),
@@ -249,12 +289,12 @@ const pages = {
         }) : h("p", { cls: "sub" }, "Todavía no hay ninguna Casa. La primera puede ser la tuya.")];
     },
     async jugar() {
-        const download = /^https:\/\//.test(C.descarga || "") ? C.descarga : "";
+        const download = await downloadUrl();
         const keys = [["W A S D", "Moverte"], ["C", "Ficha de personaje"], ["I", "Bolsas"], ["H", "Montar o desmontar"], ["J", "Buscador de mazmorra"], ["G", "Casa y linaje"], ["N", "Colección"], ["U", "Tienda"], ["Intro", "Escribir en el chat"]];
         return [title("Cómo jugar", "Anima es un juego online para PC."),
             h("div", { cls: "rejilla" },
-                h("div", { cls: "caja" }, h("h3", null, "1. Crea tu cuenta"), h("p", null, "Puedes hacerlo aquí mismo; la misma sirve para entrar en el juego."), h("a", { cls: "btn", href: "#cuenta" }, "Ir a mi cuenta")),
-                h("div", { cls: "caja" }, h("h3", null, "2. Consigue el juego"), h("p", null, "Descarga el lanzador y descomprímelo. Se actualiza solo."),
+                h("div", { cls: "caja" }, h("h3", null, "1. Crea tu cuenta"), h("p", null, "Puedes hacerlo aquí mismo; la misma sirve para entrar en el juego. Confirma el correo que te enviaremos."), h("a", { cls: "btn", href: "#cuenta" }, "Ir a mi cuenta")),
+                h("div", { cls: "caja" }, h("h3", null, "2. Consigue el juego"), h("p", null, "Descarga el instalador, elige la carpeta y listo. El juego se actualiza solo."),
                     download ? h("a", { cls: "btn principal", href: download, rel: "noopener" }, "Descargar") : h("button", { disabled: true }, "Muy pronto")),
                 h("div", { cls: "caja" }, h("h3", null, "3. Cruza el portal"), h("p", null, "Elige raza, clase, aspecto y, si quieres, el apellido de tu Casa."))),
             title("Controles"),
@@ -310,7 +350,9 @@ function loginForm() {
         go.disabled = true;
         try {
             await sign(mode === "login" ? "signInWithPassword" : "signUp", email.value.trim(), pass.value);
-            toast(mode === "login" ? "Bienvenido de vuelta." : "Cuenta creada. Úsala también para entrar en el juego.");
+            let sent = false;
+            if (mode === "register") try { await sendConfirmation(); sent = true; } catch (ex) {}
+            toast(mode === "login" ? "Bienvenido de vuelta." : sent ? "Cuenta creada. Te hemos enviado un correo para confirmarla." : "Cuenta creada. Pide el correo de confirmación desde «Mi cuenta».");
             route();
         } catch (ex) { error.textContent = ex.message; go.disabled = false; }
     } }, h("label", null, "Correo", email), h("label", null, "Contraseña", pass), repeat, error, go, swap, forgot,
@@ -318,10 +360,45 @@ function loginForm() {
     return [head, h("p", { cls: "sub" }, "Es la misma cuenta que usas en el juego."), h("div", { cls: "caja", style: "max-width:440px;margin:0 auto" }, form)];
 }
 
+// El personaje andando, como en el juego. Al pulsarlo, gira.
+function walker(src) {
+    const canvas = h("canvas", { width: 96, height: 88, cls: "sprite", title: "Pulsa para girar" });
+    const image = new Image();
+    let row = 0, tick = 0, shown = false;
+    const draw = () => {
+        const c = canvas.getContext("2d");
+        c.clearRect(0, 0, 96, 88);
+        if (image.complete && image.naturalWidth) c.drawImage(image, [1, 0, 1, 2][tick % 4] * 96, row * 88, 96, 88, 0, 0, 96, 88);
+    };
+    canvas.addEventListener("click", () => { row = [1, 3, 0, 2][row]; draw(); });
+    const timer = setInterval(() => {
+        if (canvas.isConnected) shown = true;
+        else if (shown) return clearInterval(timer);
+        tick++;
+        draw();
+    }, 190);
+    image.onload = draw;
+    image.src = src;
+    return canvas;
+}
+
 async function account() {
     const uid = session.uid;
     const [chars, presence, houses] = await Promise.all([read(`characters/${uid}`), read("presence").catch(() => null), read("houses").catch(() => null)]);
     await loadOwned();
+    const verified = await confirmed().catch(() => null);
+    const confirmCard = verified === false ? h("div", { cls: "caja", style: "max-width:560px;margin:0 auto 20px;text-align:center;border-color:#ffb14d" },
+        h("h3", null, "Confirma tu correo"),
+        h("p", null, `Abre el enlace que enviamos a ${session.email}. Hasta entonces no podrás entrar en el juego ni comprar. Mira también en spam.`),
+        h("div", { cls: "fila", style: "margin-top:12px" },
+            h("button", { cls: "principal", onclick: async () => {
+                if (await confirmed().catch(() => false)) { toast("¡Correo confirmado!"); route(); }
+                else toast("Todavía no consta. Abre el enlace del correo y vuelve a pulsar.");
+            } }, "Ya lo he confirmado"),
+            h("button", { onclick: async () => {
+                try { await sendConfirmation(); toast("Correo enviado."); }
+                catch (e) { toast("Espera un poco antes de pedir otro correo."); }
+            } }, "Reenviar correo"))) : null;
     const now = Date.now();
     const online = Object.values(presence || {}).filter(p => p && now - p.t < 60000).length;
     const list = Object.entries(chars || {}).filter(([, c]) => c && c.name).sort((a, b) => (b[1].seen || 0) - (a[1].seen || 0));
@@ -335,12 +412,14 @@ async function account() {
     const items = D.catalog.filter(i => i.cat !== "Apoyo" && has(i));
     const extra = ["p_alce_solar", "p_dorada", "p_vacio", "p_fundador", "p_eterno", "p_mecenas", "p_pionero"].filter(id => owned && owned[id]);
     return [title("Mi cuenta", session.email),
+        confirmCard,
         h("p", { cls: "sub" }, online === 1 ? "Hay 1 aventurero en el mundo ahora mismo." : `Hay ${online} aventureros en el mundo ahora mismo.`),
         h("h2", null, "Mis personajes"),
         list.length ? h("div", { cls: "rejilla personajes" }, list.map(([cid, c]) => {
-            const pic = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.pic || "") ? c.pic : "";
+            const png = v => (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v || "") ? v : "");
+            const pic = png(c.pic), sprite = png(c.sprite);
             const house = houseOf(cid);
-            return h("div", { cls: "caja personaje" }, h("div", { cls: "retrato" }, pic ? h("img", { src: pic, alt: "" }) : "⚔"),
+            return h("div", { cls: "caja personaje" }, sprite ? walker(sprite) : h("div", { cls: "retrato", title: "Entra en el juego con este personaje para ver su aspecto" }, pic ? h("img", { src: pic, alt: "" }) : "⚔"),
                 h("div", null, h("h3", null, str(c.name, 30) + (house ? " " + house : "")),
                     h("p", null, `Nivel ${Number(c.level) || 1}${c.cls ? " · " + str(c.cls, 24) : ""}${c.race ? " · " + str(c.race, 20) : ""}`),
                     h("p", { cls: "fecha" }, [c.map ? str(c.map, 40) : "", c.seen ? "Jugado el " + day(c.seen) : ""].filter(Boolean).join(" · "))));
