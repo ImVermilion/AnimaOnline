@@ -1,28 +1,55 @@
 [
-  {
-    "tipo": "noticia",
-    "fecha": "24/12/2026",
-    "titulo": "Se abren las mazmorras",
-    "texto": "Tres mazmorras esperan en las esquinas del mundo: la Gruta de los Colmillos, la Mina Abandonada y la Cripta Hundida.\nPulsa J para abrir el buscador de mazmorra y encontrar compañía.",
-    "imagen": "noticias/mazmorra.jpg"
-  },
-  {
-    "tipo": "noticia",
-    "fecha": "24/12/2026",
-    "titulo": "Un mundo más grande",
-    "texto": "Cuatro zonas nuevas: Bosque Escarchado, Altos del Cuervo, Pantano Sombrío y Yermo Ceniciento, con sus propias misiones.",
-    "imagen": "noticias/continente.jpg"
-  },
-  {
-    "tipo": "noticia",
-    "fecha": "24/12/2026",
-    "titulo": "¿Has visto un fallo?",
-    "texto": "Escribe /bug y lo que ha pasado en el chat. Se guarda dónde estabas y nos llega al momento."
-  },
-  {
-    "tipo": "parche",
-    "fecha": "24/12/2026",
-    "titulo": "Parche 0.2 — Conectados",
-    "texto": "• El juego es solo online: si se corta la conexión se pausa y reconecta solo.\n• 4 zonas nuevas y 3 mazmorras con jefe.\n• Buscador de mazmorra (J) para grupos de hasta 3.\n• Las cuevas se ven dentro de su zona en el mapa.\n• 8 misiones nuevas.\n• Comando /bug.\n• Launcher nuevo con noticias y actualizaciones."
-  }
+ {
+  "tipo": "noticia",
+  "fecha": "26/12/2026",
+  "titulo": "Los alces místicos llegan a Anima",
+  "texto": "Aurora, Brasa, Astral, Flor de Luna y Bosque Antiguo: astas que brillan y huellas de luz a su paso. El Alce Solar acompaña a quienes se vuelcan con el Pack Fundador Eterno.",
+  "imagen": "noticias/alces.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "26/12/2026",
+  "titulo": "Tu apellido, tu linaje",
+  "texto": "Elige un Nombre de Casa y deja huella: árbol familiar, historia de cada personaje, antepasados, testamento y gestas que solo pueden inscribirse una vez.\nPulsa G para abrir Casa y linaje.",
+  "imagen": "noticias/linaje.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "26/12/2026",
+  "titulo": "Compañeros y conjuntos",
+  "texto": "Fuegos fatuos, cervatillos, una cría de draco y tres conjuntos a juego con los alces. Todo es apariencia: nada te hace más fuerte, y cada compra ayuda a seguir con el juego.",
+  "imagen": "noticias/compania.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "26/12/2026",
+  "titulo": "Tienda renovada",
+  "texto": "Conjuntos Astral, Flor de Luna y de Ascuas, efectos discretos y packs de apoyo para todos los bolsillos.",
+  "imagen": "noticias/conjuntos.jpg"
+ },
+ {
+  "tipo": "parche",
+  "fecha": "26/12/2026",
+  "titulo": "Parche 0.4 — Linajes",
+  "texto": "• Casas: apellidos registrados para siempre, sin límite de familiares, árbol, historias y gestas.\n• La isla Gouvlard, rehecha, con el Cártel detrás y nuevas misiones secundarias.\n• Recompensas revisadas: más acordes con tu nivel.\n• Orejas, cascos y capuchas de los Gouvlard corregidos.\n• Menos tirones con los focos de la isla.\n• Corregido un error al vencer a Tornillo y Rikka.\n• Alces místicos, compañeros, conjuntos y efectos nuevos; las auras ahora son mucho más discretas."
+ },
+ {
+  "tipo": "parche",
+  "fecha": "26/12/2026",
+  "titulo": "También desde Orígenes",
+  "texto": "• Nueva clase: Tocados por la Bruma, con su zona de inicio y sus Corceles de la Bruma.\n• Las misiones te guían mejor hasta su objetivo.\n• Las monturas se aprenden al nivel 10."
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "24/12/2026",
+  "titulo": "Mazmorras para grupos",
+  "texto": "Pulsa J para abrir el buscador de mazmorra y encontrar compañía.",
+  "imagen": "noticias/mazmorra.jpg"
+ },
+ {
+  "tipo": "parche",
+  "fecha": "25/12/2026",
+  "titulo": "Parche 0.3 — Orígenes",
+  "texto": "• Razas nuevas: Resurgidos y Urgan.\n• Creador de personajes ampliado: peinados, ojos, marcas y pieles.\n• Hermandades, profesiones con pesca, talentos, colecciones y reputación.\n• Ciclo de día y noche, clima y duelos."
+ }
 ]
