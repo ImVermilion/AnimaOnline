@@ -1,6 +1,16 @@
 [
  {
   "tipo": "noticia",
+  "fecha": "27/12/2026",
+  "titulo": "Dragones, osos y unicornios místicos",
+  "texto": [
+   "Diez monturas nuevas: cuatro dragones (Escarcha, Magma, Celestial y del Vacío), tres osos y tres unicornios.",
+   "También llegan los conjuntos Carmesí Real, del Guardabosques y del Vigía Nocturno. Todo es solo apariencia."
+  ],
+  "imagen": "noticias/misticas.jpg"
+ },
+ {
+  "tipo": "noticia",
   "fecha": "26/12/2026",
   "titulo": "Los alces místicos llegan a Anima",
   "texto": "Aurora, Brasa, Astral, Flor de Luna y Bosque Antiguo: astas que brillan y huellas de luz a su paso. El Alce Solar acompaña a quienes se vuelcan con el Pack Fundador Eterno.",
@@ -26,6 +36,19 @@
   "titulo": "Tienda renovada",
   "texto": "Conjuntos Astral, Flor de Luna y de Ascuas, efectos discretos y packs de apoyo para todos los bolsillos.",
   "imagen": "noticias/conjuntos.jpg"
+ },
+ {
+  "tipo": "parche",
+  "fecha": "27/12/2026",
+  "titulo": "Parche 0.4.1",
+  "texto": [
+   "- Diez monturas místicas y tres conjuntos nuevos en la tienda.",
+   "- El Paladín empieza con la Armadura y el Martillo del juramento.",
+   "- Las huellas se quedan en el suelo, con forma de bota, casco o zarpa.",
+   "- Los compañeros ya no se dibujan encima de ti.",
+   "- Jinetes mejor colocados en los corceles.",
+   "- Motas de luz más visibles."
+  ]
  },
  {
   "tipo": "parche",
