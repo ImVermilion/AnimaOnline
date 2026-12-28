@@ -85,3 +85,26 @@ input:focus{border-color:var(--turquesa);box-shadow:0 0 12px #63d8d066}
   .ficha{grid-template-columns:1fr}
   .ficha img{max-width:220px;margin:0 auto}
 }
+
+/* historia, franjas y destacados */
+.franja{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center;margin:26px 0;background:linear-gradient(#1a1d33f2,#0a0b14f4);border:1px solid #c9a45c66;border-radius:6px;overflow:hidden}
+.franja:nth-of-type(even)>img{order:2}
+.franja>img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block;image-rendering:pixelated}
+.franja>div{padding:20px 26px 20px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.franja:nth-of-type(even)>div{padding:20px 0 20px 26px}
+.franja p{color:#cfc8da;font-size:16px}
+.cuento{max-width:760px;margin:0 auto;font-size:18px}
+.cuento p{font-size:18px;margin:8px 0}
+.cronica{list-style:none;max-width:780px;margin:18px auto 0;border-left:2px solid var(--borde);padding-left:26px}
+.cronica li{position:relative;margin-bottom:26px}
+.cronica li::before{content:"";position:absolute;left:-34px;top:4px;width:14px;height:14px;border-radius:50%;background:radial-gradient(#fff3cf,#e8a53a 60%,#8d4a10);box-shadow:0 0 12px #ffb040}
+.cronica p{color:#cfc8da}
+.lugar{margin:16px 0}
+.nuevo{font:800 11px var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--turquesa)}
+.destacado{cursor:pointer;border-color:var(--oro)}
+.destacado:hover{border-color:var(--turquesa)}
+@media(max-width:860px){
+  .franja{grid-template-columns:1fr;gap:0}
+  .franja:nth-of-type(even)>img{order:0}
+  .franja>div,.franja:nth-of-type(even)>div{padding:18px}
+}

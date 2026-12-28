@@ -1,7 +1,7 @@
 // Web de Anima Online. Sin librerías: habla con Firebase por REST, como el juego.
 (() => {
 "use strict";
-const C = window.ANIMA_CONFIG, D = window.ANIMA_DATA;
+const C = window.ANIMA_CONFIG, D = window.ANIMA_DATA, L = window.ANIMA_LORE;
 const $ = id => document.getElementById(id);
 const DB = String(C.databaseUrl || "").replace(/\/+$/, "");
 
@@ -139,10 +139,10 @@ const nameOfGrant = id => (D.catalog.find(i => i.id === id) || {}).name ||
     ({ p_mecenas: "Título «Mecenas»", p_pionero: "Título «Pionero»", p_fundador: "Título «Fundador»", p_eterno: "Título «Fundador Eterno»", p_alce_solar: "Alce Solar (exclusivo)" })[id] || id;
 const shopCard = item => h("article", { cls: "caja tarjeta", onclick: () => product(item) },
     h("img", { src: `img/tienda/${item.id}.png`, alt: item.name, loading: "lazy" }),
-    h("div", { cls: "cuerpo" }, h("h3", null, item.name),
+    h("div", { cls: "cuerpo" }, item.nuevo ? h("span", { cls: "nuevo" }, "Nuevo") : null, h("h3", null, item.name),
         has(item) ? h("span", { cls: "tuyo" }, "En tu colección") : h("span", { cls: "precio" }, money(item.price))));
 function product(item) {
-    dialog(h("img", { src: `img/tienda/${item.id}.png`, alt: item.name }), h("h3", null, item.name), h("p", null, item.desc),
+    dialog(h("img", { src: `img/tienda/${item.id}.png`, alt: item.name }), h("span", { cls: "fecha" }, item.cat), h("h3", null, item.name), h("p", null, item.desc),
         item.grants.length > 1 ? h("div", null, h("b", null, "Incluye:"), item.grants.map(id => h("div", null, "• " + nameOfGrant(id)))) : null,
         h("p", { cls: "nota" }, "Solo apariencia. No hace a tu personaje más fuerte."),
         has(item) ? h("p", { cls: "tuyo" }, "Ya es tuyo.")
@@ -196,13 +196,28 @@ async function downloadUrl() {
 }
 
 // ---------- Páginas ----------
-const FEATURES = [
-    ["⚔️", "Ocho razas, diez clases", "Del ingeniero Gouvlard al cazador Tocado por la Bruma. Cada uno empieza en su tierra, con su historia."],
-    ["🏰", "Casas y linaje", "Elige un apellido que quedará en el registro. Árbol familiar, historias, herencias y gestas irrepetibles."],
-    ["🗺️", "Un mundo compartido", "Verás a los demás aventureros, chatearás, lucharéis juntos y podrás comerciar, enviar cartas y subastar."],
-    ["🐉", "Mazmorras y jefes", "Jefes con fases para grupos, y enemigos con nombre que vuelven a cruzarse contigo."],
-    ["⚒️", "Profesiones", "Pesca, minería y oficios para fabricar lo tuyo."],
-    ["🦌", "Monturas y colecciones", "Caballos, lobos, dracos y alces místicos; armas y armaduras que puedes lucir a tu gusto."]
+const picture = (name, alt) => h("img", { src: `img/juego/${name}.jpg`, alt, loading: "lazy" });
+// Bloques de imagen y texto que se van alternando
+const SHOW = [
+    ["razas", "Ocho pueblos, diez clases", "Del ingeniero Gouvlard al Siverett de las tierras heladas. Cada pueblo tiene su aspecto, una ventaja y una habilidad propia; cada clase, sus talentos y armaduras.", "#mundo/razas", "Conocer los pueblos"],
+    ["solbruma", "Un mundo que se comparte", "Te cruzas con otros aventureros, habláis, bajáis juntos a las mazmorras, comerciáis, os escribís y pujáis en la subasta. Las hermandades tienen rangos y banco común.", "#mundo/sistemas", "Ver todo lo que se puede hacer"],
+    ["pesca", "Tiempo para lo pequeño", "No todo es pelear. Once oficios, una caña y la orilla de un río, un barbero en la capital y un registro donde tu apellido queda escrito aunque tú no estés.", "#casas", "Cómo funcionan las Casas"]
+];
+const STARS = ["p_alas_lunar", "p_gala_farolero", "p_comp_mochuelo", "p_alas_ascua"];
+const itemById = id => D.catalog.find(i => i.id === id);
+const SYSTEMS = [
+    ["Misiones con historia", "Cada región cuenta la suya, de principio a fin. El diario y el mapa te orientan sin llevarte de la mano."],
+    ["Niveles y talentos", "El avance es pausado a propósito. Con los niveles llegan habilidades nuevas y puntos de talento para elegir cómo crece tu clase."],
+    ["Once oficios", "Minería, Herboristería, Desuello, Herrería, Alquimia, Peletería, Sastrería, Ingeniería, Cocina, Pesca y Primeros auxilios. Cada uno se aprende con su maestro."],
+    ["Pesca", "Río, lago, mar y pantano tienen sus propios peces, y hay rincones con ejemplares únicos. Tres cañas, cebo, botas viejas y piezas que se escapan."],
+    ["Mazmorras y jefes", "Gruta de los Colmillos, Mina Abandonada y Cripta Hundida, con buscador de grupo y jefes con varias fases."],
+    ["Monturas", "A partir del nivel 10. Desde el caballo de toda la vida hasta lobos, osos, alces y dragones."],
+    ["Casas y linaje", "Apellido registrado, árbol familiar, testamento y gestas irrepetibles que dan prestigio."],
+    ["Hermandades y grupos", "Rangos, banco compartido, experiencia de hermandad y grupos para salir a explorar."],
+    ["Comercio", "Intercambio directo, correo desde los buzones y casa de subastas."],
+    ["Reputación", "Guardia de Solbruma, Centinelas de Silvanor, Sindicato de Purgagrúa, Clan de Gor y otras facciones que recuerdan lo que haces por ellas."],
+    ["Colección y aspecto", "Guarda el aspecto de todo lo que consigues y vístete como quieras, sin perder estadísticas."],
+    ["Día, noche, clima y duelos", "El cielo cambia igual para todos. Y quien quiera medirse, puede retar a otro."]
 ];
 const pages = {
     async inicio() {
@@ -211,43 +226,50 @@ const pages = {
         return [
             h("section", { cls: "portada" },
                 h("h1", { cls: "titular" }, "Anima Online"), h("p", { cls: "lema" }, "El umbral de las almas"),
-                h("p", { cls: "intro" }, "Un mundo online de fantasía, islas y chatarra, donde tu apellido puede sobrevivirte."),
+                h("p", { cls: "intro" }, L.lema + " Un juego de rol online donde mantener encendido el fuego es cosa de todos."),
                 h("div", { cls: "fila" },
                     h("a", { cls: "btn principal", href: "#cuenta" }, session ? "Ver mis personajes" : "Crear cuenta"),
                     download ? h("a", { cls: "btn", href: download, rel: "noopener" }, "Descargar") : null,
-                    h("a", { cls: "btn", href: "#jugar" }, "Cómo jugar"), h("a", { cls: "btn", href: "#mundo" }, "Descubrir el mundo"))),
-            title("Qué te espera"),
-            h("div", { cls: "rejilla" }, FEATURES.map(([icon, name, text]) => h("div", { cls: "caja" }, h("h3", null, icon + " " + name), h("p", null, text)))),
-            h("img", { cls: "ancha", src: "img/juego/compania.jpg", alt: "Un jinete sobre un alce de la aurora, seguido por su cervatillo", loading: "lazy" }),
+                    h("a", { cls: "btn", href: "#historia" }, "La historia"))),
+            SHOW.map(([img, name, text, to, link]) => h("section", { cls: "franja" }, picture(img, name),
+                h("div", null, h("h3", null, name), h("p", null, text), h("a", { cls: "btn", href: to }, link)))),
+            title("Hace 103 años que amaneció", "La Bruma retrocedió, pero no se fue. Y algo está volviendo."),
+            h("section", { cls: "franja" }, picture("farol", "Un farolero en mitad de la noche"),
+                h("div", null, L.intro.map(t => h("p", null, t)), h("a", { cls: "btn principal", href: "#historia" }, "Leer la historia"))),
             list.length ? [title("Últimas noticias"), h("div", { cls: "rejilla" }, list.map(newsCard))] : null,
-            title("Apoya el proyecto", "Anima lo hace un equipo pequeño. Estos packs solo cambian tu aspecto."),
-            h("div", { cls: "rejilla" }, D.catalog.filter(i => i.cat === "Apoyo").map(shopCard))
+            title("Novedades en la tienda", "Solo apariencias. Cada compra ayuda a seguir construyendo Anima."),
+            h("div", { cls: "rejilla" }, STARS.map(itemById).filter(Boolean).map(shopCard)),
+            h("div", { cls: "fila", style: "margin-top:18px" }, h("a", { cls: "btn", href: "#tienda" }, "Ver toda la tienda"))
         ];
     },
+    async historia() {
+        return [title("La historia de Anima", L.lema),
+            h("div", { cls: "caja cuento" }, L.intro.map(t => h("p", null, t))),
+            h("img", { cls: "ancha", src: "img/juego/farol.jpg", alt: "Un farolero en la noche de Silvanor", loading: "lazy" }),
+            title("Lo que se recuerda"),
+            h("ol", { cls: "cronica" }, L.eras.map(([when, name, text]) => h("li", null, h("span", { cls: "fecha" }, when), h("h3", null, name), h("p", null, text)))),
+            title("Lo que nadie responde", "Las respuestas se encuentran jugando."),
+            h("div", { cls: "rejilla" }, L.preguntas.map(([q, a]) => h("div", { cls: "caja" }, h("h3", null, q), h("p", null, a))))];
+    },
     async mundo(sub) {
-        const tab = ["razas", "clases", "sistemas"].includes(sub) ? sub : "razas";
-        const bar = tabs([["razas", "Razas"], ["clases", "Clases"], ["sistemas", "Vida en Anima"]], tab, id => { location.hash = "#mundo/" + id; });
+        const tab = ["razas", "clases", "lugares", "sistemas"].includes(sub) ? sub : "razas";
+        const bar = tabs([["razas", "Pueblos"], ["clases", "Clases"], ["lugares", "Lugares"], ["sistemas", "Qué se puede hacer"]], tab, id => { location.hash = "#mundo/" + id; });
         let body;
-        if (tab === "razas") body = Object.entries(D.races).filter(([id]) => D.raceLore[id]).map(([id, r]) => {
-            const lore = D.raceLore[id], passive = D.passive[id], active = D.racial.find(x => x[0] === id);
-            return h("article", { cls: "caja ficha" }, h("img", { src: `img/razas/${id}.png`, alt: r.name, loading: "lazy" }),
-                h("div", null, h("h3", null, r.name), h("p", { cls: "fecha" }, "Hogar: " + lore.home), lore.text.map(t => h("p", null, t)),
-                    passive ? h("p", { cls: "rasgo" }, `${passive.name} (pasiva): ${passive.text}`) : null,
-                    active ? h("p", { cls: "rasgo" }, `${active[2]} (activa): ${active[8].replace(/^[^:]+: /, "")}`) : null));
-        });
+        if (tab === "razas") body = [h("img", { cls: "ancha", src: "img/juego/razas.jpg", alt: "Aventureros de varios pueblos reunidos en Solbruma", loading: "lazy" }),
+            Object.entries(D.races).filter(([id]) => D.raceLore[id]).map(([id, r]) => {
+                const lore = D.raceLore[id], passive = D.passive[id], active = D.racial.find(x => x[0] === id);
+                return h("article", { cls: "caja ficha" }, h("img", { src: `img/razas/${id}.png`, alt: r.name, loading: "lazy" }),
+                    h("div", null, h("h3", null, r.name), h("p", { cls: "fecha" }, "Hogar: " + lore.home), lore.text.map(t => h("p", null, t)),
+                        passive ? h("p", { cls: "rasgo" }, `${passive.name} (pasiva): ${passive.text}`) : null,
+                        active ? h("p", { cls: "rasgo" }, `${active[2]} (activa): ${active[8].replace(/^[^:]+: /, "")}`) : null));
+            })];
         else if (tab === "clases") body = h("div", { cls: "rejilla" }, Object.entries(D.classLore).map(([id, c]) => h("article", { cls: "caja" },
             h("h3", null, D.classes[id].name), h("p", { cls: "fecha" }, c.role + (c.only ? " · " + c.only : "")), h("p", null, c.text),
             c.good ? h("p", { cls: "rasgo" }, "Fuerte en: " + c.good) : null, c.bad ? h("p", { cls: "rasgo" }, "Débil en: " + c.bad) : null,
             h("button", { onclick: () => dialog(h("h3", null, D.classes[id].name), (D.skills[id] || []).map(s => h("p", { cls: "rasgo" }, `Nivel ${s.level} · ${s.name}: ${s.desc}`))) }, "Ver habilidades"))));
-        else body = [h("div", { cls: "rejilla" }, [
-            ["Casas", "Tu apellido queda registrado. Quien lo comparta entra como rama lejana hasta ser reconocido. Las gestas dan prestigio, y el prestigio ventajas modestas y una capa con vuestros colores."],
-            ["Hermandades", "Rangos, buscador, banco compartido y experiencia de hermandad."],
-            ["Grupos y mazmorras", "Busca compañía con el buscador de mazmorra y enfrenta jefes con varias fases."],
-            ["Comercio", "Intercambio entre jugadores, correo y casa de subastas."],
-            ["Profesiones y talentos", "Sube tus oficios y elige cómo crece tu clase."],
-            ["Día, noche y clima", "El mundo cambia igual para todos. Hay duelos para quien quiera medirse."]
-        ].map(([n, t]) => h("div", { cls: "caja" }, h("h3", null, n), h("p", null, t)))),
-        h("img", { cls: "ancha", src: "img/juego/alces.jpg", alt: "Los seis alces místicos", loading: "lazy" })];
+        else if (tab === "lugares") body = L.lugares.map(([name, img, tag, text]) => h(img ? "section" : "article", { cls: img ? "franja" : "caja lugar" },
+            img ? picture(img, name) : null, h("div", null, h("h3", null, name), h("p", { cls: "fecha" }, tag), h("p", null, text))));
+        else body = h("div", { cls: "rejilla" }, SYSTEMS.map(([n, t]) => h("div", { cls: "caja" }, h("h3", null, n), h("p", null, t))));
         return [title("El mundo de Anima"), bar, body];
     },
     async noticias(sub) {
@@ -260,14 +282,27 @@ const pages = {
     },
     async tienda(sub) {
         await loadOwned();
-        const cat = D.cats[Number(sub) || 0] || D.cats[0];
+        const cats = ["Novedades", ...D.cats];
+        const cat = cats[Number(sub) || 0] || cats[0];
+        const items = D.catalog.filter(i => cat === "Novedades" ? i.nuevo : i.cat === cat);
+        const pack = itemById("pack_farolero");
         return [title("Tienda de Anima", "Solo apariencias: nada de aquí te hace más fuerte. Lo que compres aparece en tu cuenta, en el juego."),
-            tabs(D.cats.map((c, i) => [String(i), c]), String(D.cats.indexOf(cat)), id => { location.hash = "#tienda/" + id; }),
+            cat === "Novedades" && pack ? h("section", { cls: "franja destacado", onclick: () => product(pack) },
+                h("img", { src: `img/tienda/${pack.id}.png`, alt: pack.name }),
+                h("div", null, h("span", { cls: "nuevo" }, "Colección «El Primer Fuego»"), h("h3", null, pack.name), h("p", null, pack.desc),
+                    h("span", { cls: "precio" }, money(pack.price)))) : null,
+            tabs(cats.map((c, i) => [String(i), c]), String(cats.indexOf(cat)), id => { location.hash = "#tienda/" + id; }),
             session ? null : loginWanted("Entra con tu cuenta para comprar y ver lo que ya tienes."),
-            h("div", { cls: "rejilla", style: "margin-top:16px" }, D.catalog.filter(i => i.cat === cat).map(shopCard))];
+            h("div", { cls: "rejilla", style: "margin-top:16px" }, items.map(shopCard))];
     },
     async casas() {
-        const head = title("Registro de Casas", "Los apellidos de Anima, ordenados por prestigio. Ningún nombre se borra del registro.");
+        const head = [title("Casas de Anima", "La niebla se alimenta del olvido. Por eso en Arresven los apellidos se escriben, y no se tachan."),
+            h("div", { cls: "rejilla" }, [
+                ["1. Funda la tuya", "Al crear tu personaje puedes darle un Nombre de Casa. Quien use el mismo entra como rama lejana hasta que se le reconozca."],
+                ["2. Escribe su historia", "Árbol familiar, biografía de cada miembro, antepasados y testamento: lo que dejes pasa a los que vengan."],
+                ["3. Gana prestigio", "Algunas gestas solo pueden inscribirse una vez en todo el mundo. El prestigio da ventajas modestas y una capa con vuestros colores."]
+            ].map(([n, t]) => h("div", { cls: "caja" }, h("h3", null, n), h("p", null, t)))),
+            title("El registro", "Ordenado por prestigio.")];
         if (!session) return [head, loginWanted("El registro se consulta con tu cuenta.")];
         const all = await read("houses") || {};
         const EMBLEMS = ["🐺", "🦅", "🐉", "🦌", "🐻", "🦊", "⚔", "🛡", "🔥", "🌙", "☀", "🌊", "⚒", "🌳", "👑", "⭐"];
@@ -290,19 +325,27 @@ const pages = {
     },
     async jugar() {
         const download = await downloadUrl();
-        const keys = [["W A S D", "Moverte"], ["C", "Ficha de personaje"], ["I", "Bolsas"], ["H", "Montar o desmontar"], ["J", "Buscador de mazmorra"], ["G", "Casa y linaje"], ["N", "Colección"], ["U", "Tienda"], ["Intro", "Escribir en el chat"]];
+        const keys = [["W A S D", "Moverte"], ["C", "Ficha de personaje"], ["I", "Bolsas"], ["H", "Montar o desmontar"], ["J", "Buscador de mazmorra"], ["G", "Casa y linaje"], ["N", "Colección"], ["U", "Tienda"], ["E", "Pescar o recolectar"], ["Intro", "Escribir en el chat"]];
         return [title("Cómo jugar", "Anima es un juego online para PC."),
             h("div", { cls: "rejilla" },
                 h("div", { cls: "caja" }, h("h3", null, "1. Crea tu cuenta"), h("p", null, "Puedes hacerlo aquí mismo; la misma sirve para entrar en el juego. Confirma el correo que te enviaremos."), h("a", { cls: "btn", href: "#cuenta" }, "Ir a mi cuenta")),
                 h("div", { cls: "caja" }, h("h3", null, "2. Consigue el juego"), h("p", null, "Descarga el instalador, elige la carpeta y listo. El juego se actualiza solo."),
                     download ? h("a", { cls: "btn principal", href: download, rel: "noopener" }, "Descargar") : h("button", { disabled: true }, "Muy pronto")),
                 h("div", { cls: "caja" }, h("h3", null, "3. Cruza el portal"), h("p", null, "Elige raza, clase, aspecto y, si quieres, el apellido de tu Casa."))),
+            title("Tus primeros pasos"),
+            h("div", { cls: "rejilla" }, [
+                ["Habla y escucha", "Quien tiene algo que pedirte lo muestra sobre su cabeza. Lee lo que cuentan: casi siempre dicen dónde ir."],
+                ["Aprende un oficio", "El maestro de oficios te enseña. Sin aprenderlo no podrás recoger ni fabricar, ni recibirás sus encargos."],
+                ["Ve sin prisa", "Las primeras misiones te llevan hasta las puertas del nivel 10. Explora, pesca y ayuda a otros por el camino."]
+            ].map(([n, t]) => h("div", { cls: "caja" }, h("h3", null, n), h("p", null, t)))),
             title("Controles"),
             h("div", { cls: "caja" }, h("table", { cls: "tabla" }, h("tbody", null, keys.map(([k, t]) => h("tr", null, h("td", null, h("kbd", null, k)), h("td", null, t)))))),
             title("Preguntas frecuentes"),
             h("div", { cls: "rejilla" }, [
                 ["¿Puedo jugar sin conexión?", "No: es un mundo compartido. Si se corta la conexión, el juego se pausa y reconecta solo."],
                 ["¿Se puede pagar para ganar?", "No. La tienda solo vende apariencias, compañeros, efectos y títulos."],
+                ["¿Qué ordenador necesito?", "Un PC con Windows y conexión a internet. No hace falta una máquina potente."],
+                ["¿Las alas o los atavíos dan ventaja?", "Ninguna. Se ven, y ya está. Los demás jugadores también los ven."],
                 ["He visto un fallo", "Escribe /bug y lo que ha pasado en el chat del juego."],
                 ["He comprado y no me aparece", "La entrega manual puede tardar unas horas. Comprueba que pusiste tu código en la nota del pago."]
             ].map(([q, a]) => h("div", { cls: "caja" }, h("h3", null, q), h("p", null, a))))];

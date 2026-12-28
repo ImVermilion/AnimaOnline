@@ -1,78 +1,109 @@
 [
  {
   "tipo": "noticia",
+  "fecha": "28/12/2026",
+  "titulo": "Alas, faroles y un mochuelo",
+  "texto": "La tienda estrena colección: «El Primer Fuego».\n\nTres pares de alas (polilla lunar, ascua y escarcha), dos atavíos completos con sombrero (el del Farolero y el de las Mareas) y tres compañeros nuevos: un farol que flota e ilumina, una polilla de luna y un mochuelo cartero que nunca llega a tiempo.\n\nComo siempre, todo es apariencia: nada de la tienda te hace más fuerte.",
+  "imagen": "noticias/novedades.jpg"
+ },
+ {
+  "tipo": "parche",
+  "fecha": "28/12/2026",
+  "titulo": "Parche 0.5 — El primer fuego",
+  "texto": "• Nueva zona de inicio de los Humanos: el Valle de Solbruma, con su propia historia hasta Arresven.\n• Silvanor, el hogar Elvemir, rehecho de arriba abajo.\n• Pesca nueva: peces distintos en río, lago, mar y pantano, rincones con peces únicos, tres cañas y cebo.\n• Se sube de nivel más despacio y los enemigos tardan más en reaparecer.\n• Recompensas de misión más variadas y objetos de misión con dibujo propio.\n• Buzones distintos en cada región.\n• Si tienes las bolsas llenas al saquear, ahora se avisa y se recoge todo lo que quepa.\n• Alas, atavíos, compañeros y títulos nuevos en la tienda."
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "28/12/2026",
+  "titulo": "Antes y después del Alba",
+  "texto": "Hace ciento tres años que un farolero encendió un fuego en lo alto de Solbruma y la Bruma retrocedió. A aquella noche la llaman el Alba, y desde ella se cuentan los años.\n\nAntes hubo cuatro siglos de niebla. Y antes de la niebla, un mundo de calzadas, talleres inmensos y ciudades que hoy son piedra muda.\n\nAhora el fuego del Vigía pide más leña que nunca, y en Silvanor el Árbol se está quedando callado. Lee la historia completa en la web, en «Historia».",
+  "imagen": "noticias/farol.jpg"
+ },
+ {
+  "tipo": "noticia",
   "fecha": "27/12/2026",
-  "titulo": "Dragones, osos y unicornios místicos",
-  "texto": [
-   "Diez monturas nuevas: cuatro dragones (Escarcha, Magma, Celestial y del Vacío), tres osos y tres unicornios.",
-   "También llegan los conjuntos Carmesí Real, del Guardabosques y del Vigía Nocturno. Todo es solo apariencia."
-  ],
+  "titulo": "Monturas místicas",
+  "texto": "Seis alces de astas encendidas, cuatro dragones, osos de cristal, magma y bosque florido, y tres unicornios. Cada uno deja su propio rastro al andar.\n\nLas monturas se aprenden a partir del nivel 10.",
   "imagen": "noticias/misticas.jpg"
- },
- {
-  "tipo": "noticia",
-  "fecha": "26/12/2026",
-  "titulo": "Los alces místicos llegan a Anima",
-  "texto": "Aurora, Brasa, Astral, Flor de Luna y Bosque Antiguo: astas que brillan y huellas de luz a su paso. El Alce Solar acompaña a quienes se vuelcan con el Pack Fundador Eterno.",
-  "imagen": "noticias/alces.jpg"
- },
- {
-  "tipo": "noticia",
-  "fecha": "26/12/2026",
-  "titulo": "Tu apellido, tu linaje",
-  "texto": "Elige un Nombre de Casa y deja huella: árbol familiar, historia de cada personaje, antepasados, testamento y gestas que solo pueden inscribirse una vez.\nPulsa G para abrir Casa y linaje.",
-  "imagen": "noticias/linaje.jpg"
- },
- {
-  "tipo": "noticia",
-  "fecha": "26/12/2026",
-  "titulo": "Compañeros y conjuntos",
-  "texto": "Fuegos fatuos, cervatillos, una cría de draco y tres conjuntos a juego con los alces. Todo es apariencia: nada te hace más fuerte, y cada compra ayuda a seguir con el juego.",
-  "imagen": "noticias/compania.jpg"
- },
- {
-  "tipo": "noticia",
-  "fecha": "26/12/2026",
-  "titulo": "Tienda renovada",
-  "texto": "Conjuntos Astral, Flor de Luna y de Ascuas, efectos discretos y packs de apoyo para todos los bolsillos.",
-  "imagen": "noticias/conjuntos.jpg"
  },
  {
   "tipo": "parche",
   "fecha": "27/12/2026",
   "titulo": "Parche 0.4.1",
-  "texto": [
-   "- Diez monturas místicas y tres conjuntos nuevos en la tienda.",
-   "- El Paladín empieza con la Armadura y el Martillo del juramento.",
-   "- Las huellas se quedan en el suelo, con forma de bota, casco o zarpa.",
-   "- Los compañeros ya no se dibujan encima de ti.",
-   "- Jinetes mejor colocados en los corceles.",
-   "- Motas de luz más visibles."
-  ]
+  "texto": "• Diez monturas místicas y tres conjuntos nuevos en la tienda.\n• El Paladín empieza con la Armadura y el Martillo del juramento.\n• Las huellas se quedan en el suelo, con forma de bota, casco o zarpa.\n• Los compañeros ya no se dibujan encima de ti y los jinetes van mejor colocados."
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "26/12/2026",
+  "titulo": "Ganarse la vida en Anima",
+  "texto": "Once oficios: Minería, Herboristería, Desuello, Herrería, Alquimia, Peletería, Sastrería, Ingeniería, Cocina, Pesca y Primeros auxilios.\n\nCada uno se aprende con su maestro y mejora con la práctica. En la pesca, al principio saldrán botas viejas y peces pequeños; con paciencia, buena caña y cebo llegan las piezas grandes.",
+  "imagen": "noticias/pesca.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "26/12/2026",
+  "titulo": "Tu apellido, tu linaje",
+  "texto": "Elige un Nombre de Casa y deja huella: árbol familiar, historia de cada personaje, antepasados, testamento y gestas que solo pueden inscribirse una vez.\n\nEn un mundo donde la Bruma se alimenta del olvido, un nombre escrito importa.",
+  "imagen": "noticias/linaje.jpg"
  },
  {
   "tipo": "parche",
   "fecha": "26/12/2026",
   "titulo": "Parche 0.4 — Linajes",
-  "texto": "• Casas: apellidos registrados para siempre, sin límite de familiares, árbol, historias y gestas.\n• La isla Gouvlard, rehecha, con el Cártel detrás y nuevas misiones secundarias.\n• Recompensas revisadas: más acordes con tu nivel.\n• Orejas, cascos y capuchas de los Gouvlard corregidos.\n• Menos tirones con los focos de la isla.\n• Corregido un error al vencer a Tornillo y Rikka.\n• Alces místicos, compañeros, conjuntos y efectos nuevos; las auras ahora son mucho más discretas."
+  "texto": "• Casas: apellidos registrados, árbol, historias y gestas.\n• La isla Gouvlard, rehecha, con nuevas misiones secundarias.\n• Orejas, cascos y capuchas de los Gouvlard corregidos, y menos tirones con los focos de la isla."
  },
  {
   "tipo": "parche",
   "fecha": "26/12/2026",
   "titulo": "También desde Orígenes",
-  "texto": "• Nueva clase: Tocados por la Bruma, con su zona de inicio y sus Corceles de la Bruma.\n• Las misiones te guían mejor hasta su objetivo.\n• Las monturas se aprenden al nivel 10."
+  "texto": "• Nueva clase: Tocados por la Bruma, con sus Corceles de la Bruma.\n• Las misiones te guían mejor hasta su objetivo.\n• Las monturas se aprenden al nivel 10."
  },
  {
   "tipo": "noticia",
-  "fecha": "24/12/2026",
-  "titulo": "Mazmorras para grupos",
-  "texto": "Pulsa J para abrir el buscador de mazmorra y encontrar compañía.",
-  "imagen": "noticias/mazmorra.jpg"
+  "fecha": "25/12/2026",
+  "titulo": "Diez formas de plantar cara",
+  "texto": "Guerrero, Arcanista, Pícaro, Cazador, Paladín, Sacerdote, Brujo, Monje, Fusilero y Tocado por la Bruma.\n\nHay quien aguanta los golpes, quien cura, quien dispara desde lejos y quien aparece por la espalda. Cada clase tiene sus propias habilidades, talentos y armaduras. En «El mundo» puedes ver todas.",
+  "imagen": "noticias/campo.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "25/12/2026",
+  "titulo": "Ocho pueblos, un mismo camino",
+  "texto": "Humanos, Medianos, Elvemir, Gouvlard, Resurgidos, Urgan, Siverett y Animah.\n\nCada uno recuerda la Niebla a su manera: los Urgan la combatieron nombrando a sus muertos, los Siverett guardando memoria en el hielo, los Medianos sin dejar apagar el hogar. Elige el tuyo: cambian el aspecto, una ventaja pasiva y una habilidad propia.",
+  "imagen": "noticias/razas.jpg"
  },
  {
   "tipo": "parche",
   "fecha": "25/12/2026",
   "titulo": "Parche 0.3 — Orígenes",
   "texto": "• Razas nuevas: Resurgidos y Urgan.\n• Creador de personajes ampliado: peinados, ojos, marcas y pieles.\n• Hermandades, profesiones con pesca, talentos, colecciones y reputación.\n• Ciclo de día y noche, clima y duelos."
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "24/12/2026",
+  "titulo": "Nadie baja solo",
+  "texto": "La Gruta de los Colmillos, la Mina Abandonada y la Cripta Hundida esperan a grupos con paciencia. El buscador de mazmorra te ayuda a encontrar compañía.\n\nFuera de ellas puedes comerciar, mandar cartas, pujar en la casa de subastas y fundar tu propia hermandad.",
+  "imagen": "noticias/mazmorra.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "24/12/2026",
+  "titulo": "Silvanor: el Árbol calla",
+  "texto": "Los Elvemir empiezan bajo las dos lunas, en un bosque donde la savia cantaba. Hace un año se oía desde el puente. Ya no.",
+  "imagen": "noticias/silvanor.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "24/12/2026",
+  "titulo": "Solbruma: la primera tierra libre",
+  "texto": "Trigales, huertos, un río y una aldea que jura por el sol sobre tres rayas de niebla. Aquí empiezan los Humanos, y aquí se encendió el primer fuego.\n\nCada casa guarda todavía una brasa. O eso creían.",
+  "imagen": "noticias/solbruma.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "23/12/2026",
+  "titulo": "Bienvenidos a Anima Online",
+  "texto": "Anima Online es un mundo de fantasía para jugar en compañía, hecho por un equipo pequeño: Vermilion Games.\n\nElige pueblo y oficio, explora, pesca, forja, lucha junto a otros y deja tu apellido en el registro. Iremos contando aquí cada paso.",
+  "imagen": "noticias/vigia.jpg"
  }
 ]
