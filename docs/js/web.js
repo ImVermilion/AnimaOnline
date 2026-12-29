@@ -2,6 +2,7 @@
 (() => {
 "use strict";
 const C = window.ANIMA_CONFIG, D = window.ANIMA_DATA, L = window.ANIMA_LORE;
+const W = window.ANIMA_WIKI || { npcs: [], quests: [], houses: [], characters: [], creatures: [] };
 const $ = id => document.getElementById(id);
 const DB = String(C.databaseUrl || "").replace(/\/+$/, "");
 
@@ -195,6 +196,43 @@ async function downloadUrl() {
     return found;
 }
 
+// ---------- Wiki ----------
+let wikiFind = "";
+const byName = n => W.npcs.find(p => p.name === n);
+// Un nombre que lleva a su ficha, si la tiene
+const link = (text, open) => open ? h("button", { cls: "enlace", onclick: open }, text) : h("span", null, text);
+const npcLink = name => { const p = byName(name), c = W.characters.find(x => x.name === name); return link(name, p ? () => npcCard(p) : c ? () => characterCard(c) : null); };
+const houseLink = name => { const x = W.houses.find(o => o.name === name); return link("Casa " + name, x ? () => houseCard(x) : null); };
+const questLink = q => link(`${q.name} (nivel ${q.level})`, () => questCard(q));
+const list = (name, items) => items.length ? [h("h3", null, name), items.map(i => h("p", { cls: "rasgo" }, i))] : null;
+function npcCard(p) {
+    const house = p.surname && W.houses.find(x => x.name === p.surname);
+    dialog(h("h3", null, p.name), h("p", { cls: "fecha" }, [p.role, p.zones.join(", ")].filter(Boolean).join(" · ")),
+        house ? h("p", null, houseLink(house.name)) : null,
+        p.greetings.slice(0, 2).map(t => h("p", null, `«${t}»`)),
+        list("Encarga", W.quests.filter(q => q.giver === p.id).map(questLink)));
+}
+function characterCard(c) {
+    dialog(h("h3", null, c.name), h("p", { cls: "fecha" }, c.people), h("p", null, c.text), h("p", null, houseLink(c.house)));
+}
+function questCard(q) {
+    const before = q.requires.map(id => W.quests.find(x => x.id === id)).filter(Boolean), after = W.quests.filter(x => x.requires.includes(q.id));
+    const coins = q.gold ? `${Math.floor(q.gold / 10000) ? Math.floor(q.gold / 10000) + " oro " : ""}${Math.floor(q.gold / 100) % 100 ? Math.floor(q.gold / 100) % 100 + " plata " : ""}${q.gold % 100 ? q.gold % 100 + " cobre" : ""}`.trim() : "";
+    dialog(h("h3", null, q.name), h("p", { cls: "fecha" }, [`Nivel ${q.level}`, q.zone, q.campaign, q.daily ? "Diaria" : ""].filter(Boolean).join(" · ")),
+        h("p", null, "La encarga ", npcLink(q.giverName), q.takerName && q.takerName !== q.giverName ? [" y se entrega a ", npcLink(q.takerName)] : null),
+        h("p", { cls: "texto" }, q.text), list("Objetivos", q.goals),
+        list("Recompensa", [q.xp ? q.xp + " de experiencia" : "", coins, ...q.rewards].filter(Boolean)),
+        list("Antes", before.map(questLink)), list("Después", after.map(questLink)));
+}
+function houseCard(x) {
+    dialog(h("h3", null, "Casa " + x.name), x.motto ? h("p", null, `«${x.motto}»`) : null, h("p", { cls: "fecha" }, `${x.people} · fundada por ${x.founder}`),
+        h("p", null, x.story), list("Linaje", x.kin.map(([name, role]) => [npcLink(name), " — " + role])));
+}
+function creatureCard(c) {
+    dialog(h("h3", null, c.name), h("p", { cls: "fecha" }, c.zones.join(", ")),
+        list("Misiones", c.quests.map(id => W.quests.find(q => q.id === id)).filter(Boolean).map(questLink)));
+}
+
 // ---------- Páginas ----------
 const picture = (name, alt) => h("img", { src: `img/juego/${name}.jpg`, alt, loading: "lazy" });
 // Bloques de imagen y texto que se van alternando
@@ -295,6 +333,33 @@ const pages = {
             session ? null : loginWanted("Entra con tu cuenta para comprar y ver lo que ya tienes."),
             h("div", { cls: "rejilla", style: "margin-top:16px" }, items.map(shopCard))];
     },
+    async wiki(sub) {
+        const tab = ["npcs", "misiones", "casas", "criaturas"].includes(sub) ? sub : "npcs";
+        const bar = tabs([["npcs", "Personajes"], ["misiones", "Misiones"], ["casas", "Casas"], ["criaturas", "Criaturas"]], tab, id => { location.hash = "#wiki/" + id; });
+        const rows = {
+            npcs: () => W.characters.filter(c => !W.npcs.some(p => p.name === c.name)).map(c => [c.name, "Leyenda · Casa " + c.house, "", () => characterCard(c)])
+                .concat(W.npcs.map(p => [p.name, p.role, p.zones.join(", "), () => npcCard(p)])),
+            misiones: () => W.quests.slice().sort((a, b) => a.level - b.level).map(q => [q.name, `Nivel ${q.level} · ${q.giverName}`, q.zone, () => questCard(q)]),
+            casas: () => W.houses.map(x => [x.name, x.people + " · fundada por " + x.founder, "", () => houseCard(x)]),
+            criaturas: () => W.creatures.map(c => [c.name, c.quests.length === 1 ? "1 misión" : c.quests.length + " misiones", c.zones.join(", "), () => creatureCard(c)])
+        }[tab]();
+        const fold = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const zones = [...new Set(rows.flatMap(r => r[2] ? r[2].split(", ") : []))];
+        const count = h("p", { cls: "sub" });
+        const body = h("tbody");
+        const input = h("input", { type: "text", placeholder: "Buscar…", value: wikiFind, oninput: e => { wikiFind = e.target.value; fill(); } });
+        const select = zones.length > 1 ? h("select", { onchange: e => fill(e.target.value) }, h("option", { value: "" }, "Todas las zonas"), zones.map(z => h("option", { value: z }, z))) : null;
+        function fill(zone) {
+            const z = zone !== undefined ? zone : (select ? select.value : "");
+            const found = rows.filter(r => (!z || r[2].includes(z)) && fold(r[0] + " " + r[1]).includes(fold(wikiFind)));
+            body.textContent = "";
+            body.append(...found.map(r => h("tr", { onclick: r[3] }, h("td", null, h("b", null, r[0])), h("td", null, r[1]), h("td", null, r[2]))));
+            count.textContent = found.length === 1 ? "1 entrada" : found.length + " entradas";
+        }
+        fill("");
+        return [title("Wiki de Anima", "Lo que se sabe del mundo: quién es quién y quién pide qué."), bar,
+            h("div", { cls: "filtros" }, input, select), count, h("div", { cls: "caja" }, h("table", { cls: "tabla wiki" }, body))];
+    },
     async casas() {
         const head = [title("Casas de Anima", "La niebla se alimenta del olvido. Por eso en Arresven los apellidos se escriben, y no se tachan."),
             h("div", { cls: "rejilla" }, [
@@ -302,13 +367,16 @@ const pages = {
                 ["2. Escribe su historia", "Árbol familiar, biografía de cada miembro, antepasados y testamento: lo que dejes pasa a los que vengan."],
                 ["3. Gana prestigio", "Algunas gestas solo pueden inscribirse una vez en todo el mundo. El prestigio da ventajas modestas y una capa con vuestros colores."]
             ].map(([n, t]) => h("div", { cls: "caja" }, h("h3", null, n), h("p", null, t)))),
-            title("El registro", "Ordenado por prestigio.")];
+            title("Grandes Casas", "Si tomas su apellido, entras en ellas."),
+            h("div", { cls: "rejilla" }, W.houses.map(x => h("article", { cls: "caja casa", onclick: () => houseCard(x) },
+                h("h3", { style: "color:" + x.tint }, "Casa " + x.name), h("p", null, "Fundada por " + x.founder)))),
+            title("Casas de aventureros", "Ordenadas por prestigio.")];
         if (!session) return [head, loginWanted("El registro se consulta con tu cuenta.")];
         const all = await read("houses") || {};
         const EMBLEMS = ["🐺", "🦅", "🐉", "🦌", "🐻", "🦊", "⚔", "🛡", "🔥", "🌙", "☀", "🌊", "⚒", "🌳", "👑", "⭐"];
         const COLORS = ["#e0443a", "#4a7dff", "#4fbf5a", "#ffd23a", "#b06cff", "#8c8ca6", "#35d6c8", "#f1ead8", "#ff9a2e"];
         const prestige = x => Object.values(x.feats || {}).reduce((a, f) => a + (Number(f && f.p) || 0), 0);
-        const list = Object.values(all).filter(x => x && x.name && x.founder).sort((a, b) => prestige(b) - prestige(a));
+        const list = Object.values(all).filter(x => x && x.name && x.founder && x.head !== "npc").sort((a, b) => prestige(b) - prestige(a));
         return [head, list.length ? list.map((x, i) => {
             const feats = Object.values(x.feats || {}).sort((a, b) => a.t - b.t);
             const boss = (x.members || {})[x.head];

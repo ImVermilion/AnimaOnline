@@ -108,3 +108,13 @@ input:focus{border-color:var(--turquesa);box-shadow:0 0 12px #63d8d066}
   .franja:nth-of-type(even)>img{order:0}
   .franja>div,.franja:nth-of-type(even)>div{padding:18px}
 }
+
+/* wiki */
+.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.filtros input{max-width:320px}
+.filtros select{height:42px;font:400 16px "Anima Texto",serif;color:#fff;background:#05040f;border:1px solid var(--oro2);border-radius:3px;padding:0 10px}
+.wiki tr{cursor:pointer}
+.wiki tr:hover{background:#ffffff0d}
+.wiki td:last-child{color:var(--gris);font-size:14px}
+button.enlace{background:none;border:0;padding:0;font:inherit;letter-spacing:0;color:var(--turquesa);text-decoration:underline;box-shadow:none}
+@media(max-width:600px){.wiki td:last-child{display:none}}
