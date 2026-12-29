@@ -199,6 +199,10 @@ async function downloadUrl() {
 // ---------- Wiki ----------
 let wikiFind = "";
 const byName = n => W.npcs.find(p => p.name === n);
+const crest = (house, width) => {
+    const B = window.Vermilion && window.Vermilion.blazon;
+    return B ? h("span", { cls: "escudo-svg", innerHTML: B.svg(B.of(house), width) }) : null;
+};
 // Un nombre que lleva a su ficha, si la tiene
 const link = (text, open) => open ? h("button", { cls: "enlace", onclick: open }, text) : h("span", null, text);
 const npcLink = name => { const p = byName(name), c = W.characters.find(x => x.name === name); return link(name, p ? () => npcCard(p) : c ? () => characterCard(c) : null); };
@@ -225,7 +229,7 @@ function questCard(q) {
         list("Antes", before.map(questLink)), list("Después", after.map(questLink)));
 }
 function houseCard(x) {
-    dialog(h("h3", null, "Casa " + x.name), x.motto ? h("p", null, `«${x.motto}»`) : null, h("p", { cls: "fecha" }, `${x.people} · fundada por ${x.founder}`),
+    dialog(h("div", { cls: "centro" }, crest(x, 110)), h("h3", null, "Casa " + x.name), x.motto ? h("p", null, `«${x.motto}»`) : null, h("p", { cls: "fecha" }, `${x.people} · fundada por ${x.founder}`),
         h("p", null, x.story), list("Linaje", x.kin.map(([name, role]) => [npcLink(name), " — " + role])));
 }
 function creatureCard(c) {
@@ -369,11 +373,10 @@ const pages = {
             ].map(([n, t]) => h("div", { cls: "caja" }, h("h3", null, n), h("p", null, t)))),
             title("Grandes Casas", "Si tomas su apellido, entras en ellas."),
             h("div", { cls: "rejilla" }, W.houses.map(x => h("article", { cls: "caja casa", onclick: () => houseCard(x) },
-                h("h3", { style: "color:" + x.tint }, "Casa " + x.name), h("p", null, "Fundada por " + x.founder)))),
+                h("div", { cls: "cab" }, crest(x, 56), h("div", null, h("h3", { style: "color:" + x.tint }, "Casa " + x.name), h("p", null, "Fundada por " + x.founder)))))),
             title("Casas de aventureros", "Ordenadas por prestigio.")];
         if (!session) return [head, loginWanted("El registro se consulta con tu cuenta.")];
         const all = await read("houses") || {};
-        const EMBLEMS = ["🐺", "🦅", "🐉", "🦌", "🐻", "🦊", "⚔", "🛡", "🔥", "🌙", "☀", "🌊", "⚒", "🌳", "👑", "⭐"];
         const COLORS = ["#e0443a", "#4a7dff", "#4fbf5a", "#ffd23a", "#b06cff", "#8c8ca6", "#35d6c8", "#f1ead8", "#ff9a2e"];
         const prestige = x => Object.values(x.feats || {}).reduce((a, f) => a + (Number(f && f.p) || 0), 0);
         const list = Object.values(all).filter(x => x && x.name && x.founder && x.head !== "npc").sort((a, b) => prestige(b) - prestige(a));
@@ -381,12 +384,12 @@ const pages = {
             const feats = Object.values(x.feats || {}).sort((a, b) => a.t - b.t);
             const boss = (x.members || {})[x.head];
             const chronicle = Object.values(x.chronicle || {}).sort((a, b) => b.t - a.t).slice(0, 8);
-            return h("article", { cls: "caja casa", onclick: () => dialog(h("h3", null, `${EMBLEMS[x.emblem] || "⭐"} Casa ${str(x.name, 16)}`),
+            return h("article", { cls: "caja casa", onclick: () => dialog(h("div", { cls: "centro" }, crest(x, 110)), h("h3", null, `Casa ${str(x.name, 16)}`),
                 x.motto ? h("p", null, `«${str(x.motto, 60)}»`) : null,
                 h("p", { cls: "fecha" }, `Fundada por ${str(x.founder.n, 30)} · ${day(x.founder.t)}${boss ? " · la encabeza " + str(boss.n, 30) : ""}`),
                 h("b", null, `${feats.length} gestas inscritas`),
                 chronicle.length ? chronicle.map(c => h("p", { cls: "rasgo" }, `${str(c.text, 160)} (${day(c.t)})`)) : h("p", null, "Su crónica está en blanco.")) },
-            h("div", { cls: "cab" }, h("span", { cls: "escudo" }, EMBLEMS[x.emblem] || "⭐"),
+            h("div", { cls: "cab" }, crest(x, 56),
                 h("div", null, h("h3", { style: "color:" + (COLORS[x.color] || COLORS[0]) }, `${i + 1}. Casa ${str(x.name, 16)}`),
                     h("p", null, `Prestigio ${prestige(x)} · ${Object.keys(x.members || {}).length} de la sangre · ${feats.length} gestas`))));
         }) : h("p", { cls: "sub" }, "Todavía no hay ninguna Casa. La primera puede ser la tuya.")];
@@ -425,6 +428,7 @@ const pages = {
         const contact = C.contacto || "el canal donde recibiste el juego";
         return [title("Privacidad y compras"), h("div", { cls: "caja" },
             h("h3", null, "Qué guardamos"), h("p", null, "Tu correo y tu contraseña (los gestiona Google Firebase; no vemos la contraseña), tus personajes y partidas, lo que escribes en el chat y lo que consigues o compras. Esta web guarda tu sesión en tu navegador."),
+            h("h3", null, "Créditos"), h("p", null, "Figuras de los blasones: game-icons.net (Lorc, Delapouite y otros), licencia CC BY 3.0."),
             h("h3", null, "Compras"), h("p", null, "Son apariencias digitales ligadas a tu cuenta. Los pagos los procesa PayPal; no vemos tus datos bancarios. Si algo no llega o quieres pedir una devolución, escríbenos a " + contact + "."),
             h("h3", null, "Borrar tus datos"), h("p", null, "Pídelo en " + contact + " y borraremos tu cuenta y tus personajes."))];
     }

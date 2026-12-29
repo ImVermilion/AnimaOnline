@@ -70,7 +70,8 @@ input:focus{border-color:var(--turquesa);box-shadow:0 0 12px #63d8d066}
 .chips span{border:1px solid var(--borde);border-radius:20px;padding:3px 12px;font-size:14px;background:#ffffff0a}
 .casa{cursor:pointer;margin-bottom:10px}
 .casa .cab{display:flex;gap:14px;align-items:center}
-.escudo{font-size:34px;width:48px;text-align:center}
+.escudo-svg{flex-shrink:0;line-height:0}
+.centro{text-align:center}
 .tabla{width:100%;border-collapse:collapse}
 .tabla td{padding:7px 8px;border-bottom:1px solid #6e5a3455;vertical-align:top}
 .tabla kbd{font:700 14px monospace;border:1px solid var(--oro2);border-radius:4px;padding:1px 8px;background:#0008}
