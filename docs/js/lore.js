@@ -26,10 +26,11 @@ window.ANIMA_LORE = {
         ["Silvanor", "silvanor", "Niveles 1 a 10 · Inicio elvemir", "Una isla de bosque azul bajo dos lunas y la aldea de Vaelis. Al suroeste, las piedras que levantaron quienes huyeron de Aun-Saleth. La savia que antes cantaba se está apagando."],
         ["Osario Despierto", "", "Niveles 1 a 10 · Inicio resurgido", "Un camposanto que nunca termina de dormir, al nordeste del continente. La Vigilia de la Dama Nhaeris acoge a quienes despiertan sin saber quiénes fueron: aquí cada uno cuida la vela de otro."],
         ["Estepa de Gor", "", "Niveles 1 a 10 · Inicio urgan", "Viento rojo y tótems de hueso. Los Urgan tallan los nombres de sus muertos para que sepan volver, y el Gran Tótem lleva una luna callado."],
+        ["Vhal-Nivar", "", "Niveles 1 a 10 · Inicio siverett", "Nieve, cristal y un glaciar que guarda lo que pasó. Aquí todos hacen su Primera Lectura en el hielo, y este año la princesa Naly Ventisca ha venido a verlas. El hielo, además, ha empezado a gotear."],
         ["Terrahoguera", "", "Niveles 1 a 10 · Inicio mediano", "Colinas, huertas y hogares que llevan cuatrocientos años sin apagarse. El último está empezando a enfriarse."],
         ["Arresven, la capital", "", "Donde se cruzan los pueblos", "Murallas de piedra, casa de subastas, academia de armas, barbería y la posada del Grifo Dorado. Aquí responde la Alta Mariscal Valdemar."],
         ["Chatarrópolis de Purgagrúa", "", "Hogar Gouvlard", "Una ciudad levantada sobre las máquinas de una edad perdida. Se está reformando: pronto contaremos más."],
         ["Nereth, el Bastión del Velo", "", "Prisión de los Tocados", "La isla donde durmieron un siglo quienes bebieron la Bruma. También está en obras."],
-        ["Más allá", "", "Todavía sin cartografiar", "Las tierras escarchadas de Vhal-Karin, al noroeste, y lo que todavía queda detrás de la niebla."]
+        ["Más allá", "", "Todavía sin cartografiar", "Las cumbres y pasos de Vhal-Karin que aún no se han recorrido, y lo que todavía queda detrás de la niebla."]
     ]
 };

@@ -1,10 +1,17 @@
 [
  {
-   "tipo": "parche",
-   "fecha": "31/12/2026",
-   "titulo": "Parche 0.6 — Los que despiertan",
-   "texto": "• Nueva zona de inicio de los Resurgidos: el Osario Despierto, con su propia historia, la Vigilia de Nhaeris y sus conjuntos.\n• Quien despierta allí recibe ahora unas primeras explicaciones, y sus encargos cuentan mejor qué pasa y por qué.\n• Paso abierto entre el Osario y la Estepa de Gor.\n• La Crónica del Alma sustituye a los antiguos logros: vale para toda la cuenta.\n• Aun-Saleth queda donde dice el mapa: al este de Silvanor, al otro lado del golfo.",
-   "imagen": "noticias/osario.jpg"
+  "tipo": "parche",
+  "fecha": "31/12/2026",
+  "titulo": "Parche 0.6 — Lo que el hielo no dice",
+  "texto": "• Nueva zona de inicio de los Siverett: Vhal-Nivar, entre nieve y cristal, con su pueblo, su glaciar, el Lago Espejo y el santuario de la Gran Memoria.\n• Campaña de 21 misiones y 20 encargos, con la princesa Naly Ventisca, Kina Kroos y Kirah Siilv.\n• Criaturas nuevas, cuatro rivales con nombre, armas y armaduras propias de la zona y renos para tu primera montura.\n• Tres grandes Casas nuevas: Ventisca, Siilv y Kroos.\n• Las islas quedan cerradas mientras se rehacen.",
+  "imagen": "noticias/vhalnivar.jpg"
+ },
+ {
+  "tipo": "parche",
+  "fecha": "31/12/2026",
+  "titulo": "Parche 0.6 — Los que despiertan",
+  "texto": "• Nueva zona de inicio de los Resurgidos: el Osario Despierto, con su propia historia, la Vigilia de Nhaeris y sus conjuntos.\n• Quien despierta allí recibe ahora unas primeras explicaciones, y sus encargos cuentan mejor qué pasa y por qué.\n• Paso abierto entre el Osario y la Estepa de Gor.\n• La Crónica del Alma sustituye a los antiguos logros: vale para toda la cuenta.\n• Aun-Saleth queda donde dice el mapa: al este de Silvanor, al otro lado del golfo.",
+  "imagen": "noticias/osario.jpg"
  },
  {
   "tipo": "noticia",
