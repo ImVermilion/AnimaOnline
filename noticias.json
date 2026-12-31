@@ -1,6 +1,20 @@
 [
  {
   "tipo": "noticia",
+  "fecha": "31/12/2026",
+  "titulo": "La Vigilia de Nhaeris",
+  "texto": "Llega a la tienda la estampa de la señora de los Despiertos: el Atavío de la Vigilia (capucha, túnica, hombreras de polilla, capa y filo), entero o pieza a pieza, y Lumbra, su corcel de alas de polilla.\n\nEl Pack de la Vigilia reúne las dos cosas. Como siempre, es solo apariencia: nada de la tienda te hace más fuerte.",
+  "imagen": "noticias/vigilia.jpg"
+ },
+ {
+  "tipo": "noticia",
+  "fecha": "31/12/2026",
+  "titulo": "Monturas místicas",
+  "texto": "Lumbra, el corcel de alas de polilla, se une a los dragones, los alces de astas encendidas y los unicornios, que estrenan cabeza.\n\nCada uno deja su propio rastro al andar. Las monturas se aprenden a partir del nivel 10.",
+  "imagen": "noticias/misticas.jpg"
+ },
+ {
+  "tipo": "noticia",
   "fecha": "28/12/2026",
   "titulo": "Alas, faroles y un mochuelo",
   "texto": "La tienda estrena colección: «El Primer Fuego».\n\nTres pares de alas (polilla lunar, ascua y escarcha), dos atavíos completos con sombrero (el del Farolero y el de las Mareas) y tres compañeros nuevos: un farol que flota e ilumina, una polilla de luna y un mochuelo cartero que nunca llega a tiempo.\n\nComo siempre, todo es apariencia: nada de la tienda te hace más fuerte.",
@@ -18,13 +32,6 @@
   "titulo": "Antes y después del Alba",
   "texto": "Hace ciento tres años que un farolero encendió un fuego en lo alto de Solbruma y la Bruma retrocedió. A aquella noche la llaman el Alba, y desde ella se cuentan los años.\n\nAntes hubo cuatro siglos de niebla. Y antes de la niebla, un mundo de calzadas, talleres inmensos y ciudades que hoy son piedra muda.\n\nAhora el fuego del Vigía pide más leña que nunca, y en Silvanor el Árbol se está quedando callado. Lee la historia completa en la web, en «Historia».",
   "imagen": "noticias/farol.jpg"
- },
- {
-  "tipo": "noticia",
-  "fecha": "27/12/2026",
-  "titulo": "Monturas místicas",
-  "texto": "Cuatro dragones, seis alces de astas encendidas y los unicornios, dibujados de nuevo de la crin a los cascos. Cada uno deja su propio rastro al andar.\n\nLas monturas se aprenden a partir del nivel 10.",
-  "imagen": "noticias/misticas.jpg"
  },
  {
   "tipo": "parche",

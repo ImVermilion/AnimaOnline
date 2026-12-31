@@ -241,11 +241,12 @@ function creatureCard(c) {
 const picture = (name, alt) => h("img", { src: `img/juego/${name}.jpg`, alt, loading: "lazy" });
 // Bloques de imagen y texto que se van alternando
 const SHOW = [
+    ["vigilia", "La Vigilia de Nhaeris", "Lumbra, el corcel de alas de polilla, y el atavío de quien lo monta. Entero o pieza a pieza, solo apariencia.", "#tienda", "Verlo en la tienda"],
     ["razas", "Ocho pueblos, diez clases", "Del ingeniero Gouvlard al Siverett de las tierras heladas. Cada pueblo tiene su aspecto, una ventaja y una habilidad propia; cada clase, sus talentos y armaduras.", "#mundo/razas", "Conocer los pueblos"],
     ["solbruma", "Un mundo que se comparte", "Te cruzas con otros aventureros, habláis, bajáis juntos a las mazmorras, comerciáis, os escribís y pujáis en la subasta. Las hermandades tienen rangos y banco común.", "#mundo/sistemas", "Ver todo lo que se puede hacer"],
     ["pesca", "Tiempo para lo pequeño", "No todo es pelear. Once oficios, una caña y la orilla de un río, un barbero en la capital y un registro donde tu apellido queda escrito aunque tú no estés.", "#casas", "Cómo funcionan las Casas"]
 ];
-const STARS = ["p_alas_lunar", "p_gala_farolero", "p_comp_mochuelo", "p_alas_ascua"];
+const STARS = ["p_lumbra", "p_vigilia", "p_unicornio_estelar", "p_alas_lunar"];
 const itemById = id => D.catalog.find(i => i.id === id);
 const SYSTEMS = [
     ["Misiones con historia", "Cada región cuenta la suya, de principio a fin. El diario y el mapa te orientan sin llevarte de la mano."],
@@ -327,11 +328,11 @@ const pages = {
         const cats = ["Novedades", ...D.cats];
         const cat = cats[Number(sub) || 0] || cats[0];
         const items = D.catalog.filter(i => cat === "Novedades" ? i.nuevo : i.cat === cat);
-        const pack = itemById("pack_farolero");
+        const pack = itemById("pack_vigilia");
         return [title("Tienda de Anima", "Solo apariencias: nada de aquí te hace más fuerte. Lo que compres aparece en tu cuenta, en el juego."),
             cat === "Novedades" && pack ? h("section", { cls: "franja destacado", onclick: () => product(pack) },
                 h("img", { src: `img/tienda/${pack.id}.png`, alt: pack.name }),
-                h("div", null, h("span", { cls: "nuevo" }, "Colección «El Primer Fuego»"), h("h3", null, pack.name), h("p", null, pack.desc),
+                h("div", null, h("span", { cls: "nuevo" }, "Colección «La Vigilia»"), h("h3", null, pack.name), h("p", null, pack.desc),
                     h("span", { cls: "precio" }, money(pack.price)))) : null,
             tabs(cats.map((c, i) => [String(i), c]), String(cats.indexOf(cat)), id => { location.hash = "#tienda/" + id; }),
             session ? null : loginWanted("Entra con tu cuenta para comprar y ver lo que ya tienes."),
