@@ -1,5 +1,12 @@
 [
  {
+   "tipo": "parche",
+   "fecha": "31/12/2026",
+   "titulo": "Parche 0.6 — Los que despiertan",
+   "texto": "• Nueva zona de inicio de los Resurgidos: el Osario Despierto, con su propia historia, la Vigilia de Nhaeris y sus conjuntos.\n• Quien despierta allí recibe ahora unas primeras explicaciones, y sus encargos cuentan mejor qué pasa y por qué.\n• Paso abierto entre el Osario y la Estepa de Gor.\n• La Crónica del Alma sustituye a los antiguos logros: vale para toda la cuenta.\n• Aun-Saleth queda donde dice el mapa: al este de Silvanor, al otro lado del golfo.",
+   "imagen": "noticias/osario.jpg"
+ },
+ {
   "tipo": "noticia",
   "fecha": "31/12/2026",
   "titulo": "La Vigilia de Nhaeris",

@@ -258,6 +258,7 @@ const SYSTEMS = [
     ["Casas y linaje", "Apellido registrado, árbol familiar, testamento y gestas irrepetibles que dan prestigio."],
     ["Hermandades y grupos", "Rangos, banco compartido, experiencia de hermandad y grupos para salir a explorar."],
     ["Comercio", "Intercambio directo, correo desde los buzones y casa de subastas."],
+    ["La Crónica del Alma", "Logros que valen para toda la cuenta: sagas con sellos, gestas, rangos y recompensas de aspecto y monturas que comparten todos tus personajes."],
     ["Reputación", "Guardia de Solbruma, Centinelas de Silvanor, Sindicato de Purgagrúa, Clan de Gor y otras facciones que recuerdan lo que haces por ellas."],
     ["Colección y aspecto", "Guarda el aspecto de todo lo que consigues y vístete como quieras, sin perder estadísticas."],
     ["Día, noche, clima y duelos", "El cielo cambia igual para todos. Y quien quiera medirse, puede retar a otro."]
