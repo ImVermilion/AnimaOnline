@@ -3,7 +3,7 @@ window.ANIMA_LORE = {
     lema: "Todo lo que se olvida, la niebla se lo queda.",
     intro: [
         "Hay un Umbral por el que las almas de los muertos se marchan. O lo había. Un día dejaron de cruzarlo, y lo que se quedó a este lado es lo que hoy llamamos la Bruma: una niebla fría que se arrima a los vivos y les roba, poco a poco, lo que recuerdan.",
-        "Contra ella las espadas sirven de poco. Lo que la detiene es que alguien sea recordado, y la voluntad de no olvidar. Por eso en este mundo un apellido, una tumba cuidada o una brasa en la cocina no son adornos: son la forma que tiene cada pueblo de acordarse."
+        "Contra ella las espadas sirven de poco. Lo que la detiene es que alguien sea recordado, y la voluntad de no olvidar. Solo hay un fuego capaz de hacerla retroceder: la Primera Llama de Solbruma, y las brasas que descienden de ella. Por eso en este mundo un apellido, una tumba cuidada o una brasa en la cocina no son adornos: son la forma que tiene cada pueblo de acordarse."
     ],
     eras: [
         ["Antes de contar los años", "Las dos lunas", "Los Elvemir ya cantan bajo el Árbol de Silvanor. Sus raíces recogen a quienes mueren y sus hojas los entregan a las lunas. Nadie ha oído todavía la palabra «niebla»."],
@@ -11,9 +11,9 @@ window.ANIMA_LORE = {
         ["Hace 515 años", "La primavera callada", "Los muertos dejan de marcharse. Aun-Saleth se vacía en una sola estación y aparece la primera niebla. Quienes huyeron a la isla del Árbol levantaron allí unas piedras, y no quisieron, o no supieron, contar en voz alta qué pasó."],
         ["Cuatro siglos", "La Larga Niebla", "Se pierden los caminos y los pueblos quedan solos. Los Urgan nombran a sus antepasados ante tótems de hueso; los Siverett confían su memoria al hielo; los Medianos no dejan apagar el hogar. Algunos muertos se levantan sin saber quiénes fueron: son los primeros Resurgidos."],
         ["Hace unos 115 años", "La Guerra del Velo", "Con los faroleros abriendo paso, los reinos marchan juntos por primera vez. Algunos, Elvemir sobre todo, beben de la propia Bruma para combatirla. Se les llama Tocados."],
-        ["Hace 103 años · Año 0", "El Alba", "Un farolero cuyo nombre ya casi nadie recuerda enciende el Vigía de Solbruma, y la niebla retrocede por primera vez. No desaparece: quedan bolsas en las hondonadas. Poco después, los reinos, asustados de sus propios héroes, encierran a los Tocados dormidos en Nereth."],
+        ["Hace 103 años · Año 0", "El Alba", "Un farolero cuyo nombre ya casi nadie recuerda enciende la Primera Llama en el Vigía de Solbruma, y la niebla retrocede ante ella. No desaparece: quedan bolsas en las hondonadas. Poco después, los reinos, asustados de sus propios héroes, encierran a los Tocados dormidos en Nereth."],
         ["Años 1 a 100", "La paz larga", "Se labra Solbruma, se levanta Arresven y se abre el Registro de Casas. Nacen tres generaciones que no han visto una noche de niebla. Muchos empiezan a pensar que las viejas costumbres son supersticiones."],
-        ["Año 103", "Hoy", "El fuego del Vigía pide más leña que nunca. En Silvanor el Árbol se está quedando callado. En Nereth se rompen los sellos. En el Osario alguien raspa las lápidas, en la estepa callan los tótems, y en algún sitio se están llevando las brasas."]
+        ["Año 103", "Hoy", "La Primera Llama pide más leña que nunca. En Silvanor el Árbol se está quedando callado. En Nereth se rompen los sellos. En el Osario alguien raspa las lápidas, en la estepa callan los tótems, y en algún sitio se están llevando sus brasas."]
     ],
     preguntas: [
         ["¿Qué pasó aquella primavera en Aun-Saleth?", "Las piedras todavía guardan lo último que se dijo junto a ellas."],
